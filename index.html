@@ -121,7 +121,7 @@
     // =========================================================================
     // 👇 MAINĪT DIENAS VĀRDU ŠEIT (CHANGE THE DAILY WORD HERE - MUST BE 5 LETTERS)
     // =========================================================================
-    const DAILY_WORD = "ZIEMA";
+    const DAILY_WORD = "ŪSIŅŠ";
 
 
     // =========================================================================
@@ -132,7 +132,7 @@
         "ŪDENS", "ZIEDS", "ĀBOLS", "BĒRNS", "LĀCIS", "TILTS", "ZIEMA", "VĒSTS",
         "DARBS", "DIENA", "DZĪVE", "GAISS", "KALNS", "KAĶIS", "KĀJAS",
         "LAIKS", "LAIVA", "LIETA", "LĪNIS", "MAIZE",  "NAKTS",
-        "PUTNS", "DZIED", "SIRDS", "SPĒKS", "TĒTIS",
+        "PUTNS", "DZIED", "SIRDS", "SPĒKS", "TĒTIS", "LŪSIS", "RŪSĒT", 
         "VĀRDS", "VELNS", "VILKS", "ZĀLES", "ZIRGS", "ZIVIS", "ČŪSKA",
         "DEJOT", "BALTS", "MELNS",  "BRŪNS", "VARDE", "KARTE", "PLATE",
         "JAUNS", "SILTS",  "GUDRS", "BUMBA", "CĪŅAS", "DĀRZS", "EGLĪT",
@@ -157,6 +157,7 @@
         "PUMPA", "KROKA", "LIEGT", "RIEBT", "ŠŪPOT", "ŽŪPOT", "LŪKOT", "SAKTA", "ČAULA", "ĶEMME", "ŠĶĒPS",
         "HALLE", "FAKTS", "KLĒTS", "CIEMS", "GALVA", "PĀRIS", "MŪRIS", "GRUPA", "TRASE", "CERĒT", "DERĒT", "SAKNE",
         "SAPĪT", "MEIJA", "ZVEJA", "SLIDA", "KRIST", "CIRST", "PIRST", "MIETS", "SIETS", 
+        "MASĒT", "TUSĒT", "BŪRIS"
         ].filter(w => w.length === 5));
 
     // Automatically add today's word to the dictionary so it's always valid
@@ -289,10 +290,10 @@
         }
 
         if (guess === secretWord) {
-            showMessage("Sveiciens pirmajā kalendārās ziemas dienā!");
+            showMessage("Lai šī latvju zīme nes optimisma plaukumu!");
             gameOver = true;
         } else if (currentRow === 5) {
-            showMessage(`Spēle galā! Pareizais vārds: ${secretWord}`);
+            showMessage(`Veiksies nākamreiz! Pareizais vārds: ${secretWord}`);
             gameOver = true;
         } else {
             currentRow++;
