@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="wordle.js"></script>
+    <title>Vārdiņš — Dienas vārds</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap');
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url(https://www.magnific.com/free-photos-vectors/cute-christmas-wallpaper-ipad/2);
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            margin: 0 0 15px 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #3a3a3c;
+            letter-spacing: 4px;
+            font-size: 2.8rem;
+            color:black;
+            font-family:"Pinyon Script", "cursive";
+        }
+
+        #message {
+            height: 28px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            font-size: 1.05rem;
+            letter-spacing: 0.5px;
+            color:black;
+        }
+
+        #board {
+            display: grid;
+            grid-template-rows: repeat(6, 1fr);
+            gap: 8px;
+            margin-bottom: 25px;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+        }
+
+        .tile {
+            width: 58px;
+            height: 58px;
+            border: 2px solid #3a3a3c;
+            background-color: rosybrown;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            user-select: none;
+        }
+
+        .tile.filled { border-color:#555555; }
+        .correct { background-color: #538d4e; border-color: #538d4e; }
+        .present { background-color: #b59f3b; border-color: #b59f3b; }
+        .absent  { background-color: #3a3a3c; border-color: #3a3a3c; }
+
+        #keyboard {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: center;
+            max-width: 100%;
+        }
+
+        .kb-row {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        button.key {
+            background-color: #800020;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            min-width: 38px;
+            height: 48px;
+            padding: 0 10px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        button.key:hover { opacity: 0.85; }
+        button.key.correct { background-color: #538d4e; }
+        button.key.present { background-color: #b59f3b; }
+        button.key.absent  { background-color: #3a3a3c; }
+    </style>
+</head>
+<body>
+
+<h1>Vārdiņš</h1>
+<div id="message"></div>
+<div id="board"></div>
+<div id="keyboard"></div>
+
+<script>
+    // =========================================================================
+    // 👇 MAINĪT DIENAS VĀRDU ŠEIT (CHANGE THE DAILY WORD HERE - MUST BE 5 LETTERS)
+    // =========================================================================
+    const DAILY_WORD = "ZIEMA";
+
+
+    // =========================================================================
+    // VĀRDNĪCA (Valid 5-letter Latvian words allowed as guesses)
+    // =========================================================================
+    const LV_DICTIONARY = new Set([
+        "SAULE", "GALDS", "OZOLS", "PIENS", "SKOLA", "ROKAS",
+        "ŪDENS", "ZIEDS", "ĀBOLS", "BĒRNS", "LĀCIS", "TILTS", "ZIEMA", "VĒSTS",
+        "DARBS", "DIENA", "DZĪVE", "GAISS", "KALNS", "KAĶIS", "KĀJAS",
+        "LAIKS", "LAIVA", "LIETA", "LĪNIS", "MAIZE",  "NAKTS",
+        "PUTNS", "DZIED", "SIRDS", "SPĒKS", "TĒTIS",
+        "VĀRDS", "VELNS", "VILKS", "ZĀLES", "ZIRGS", "ZIVIS", "ČŪSKA",
+        "DEJOT", "BALTS", "MELNS",  "BRŪNS", "VARDE", "KARTE", "PLATE",
+        "JAUNS", "SILTS",  "GUDRS", "BUMBA", "CĪŅAS", "DĀRZS", "EGLĪT",
+        "LAUVA", "FILMA", "GULTA", "IEVAS", "GULĒT", "KASTE", "KLASE",
+        "KRĀSA", "TORTE", "LAMPA", "LEDUS", "LIEPA", "LAUKS", "LŪPAS",
+        "MALAS", "MEDUS", "MEITA", "MIERS", "RŪĶIS", "NAUDA", "KUĢIS", "KAIJA",
+        "OLĪVA", "PIKAS", "PĒDAS", "PILES", "PLĀNS", "SMIET",
+        "RATOS", "REIZE", "RIŅĶI", "REDZE", "SNIGT", "SIĻĶE", "SIENA",
+        "SKATS", "SLĒPE", "SOLIS", "SVARI", "SVECE", "ŠALLE", "TAUTA", "RINDA", "KRĀNS", "VANNA", "PANNA", "MANNA",
+        "PUPAS", "TĪKLS", "UGUNS", "UPĪTE", "VAKAR", "ZIRŅI", "ZIEMA", "VĀRTI", "BUKTE", "DZĒST", "PLĒST", "BERZT", "BĒRZS",
+        "VEIKS", "VĒTRA", "VIETA", "ZIRGS", "ZEMES",  "LAIME", "LAUVA", "ŽURKA",
+        "SVECE", "ROTĀT", "SKAŅA", "TAURE", "BAUMA", "ĀBOLS", "SIENS", "DIEGS", "DZIJA", "KĀRTS", "DRĀNA", "LĀCIS",
+        "VĒZIS", "AUSIS", "ZAĶIS", "SKUJA", "ŪSIŅŠ", "JUMIS", "PRĀTS", "SAJŪT", "SUMMA", "BALSS", "KORIS", "DĀVĀT", "MAMMA",
+        "SPĒLE", "DRĒBE", "ZEĶES", "SPĀRE", "MEDUS", "VIRŠI", "TEIKA", "DZĪVE", "ZĪMĒT",
+        "MĒRCE", "GAISS", "KARPA", "MENCA", "DIENA", "RIETS", "LASIS", "ZELTS", "ĶĒPĀT", "LĒKĀT", "MĒTĀT", "RĪMĒT", "DZEJA", "SKUMT",
+        "ALNIS", "PUIKA", "SIENS", "ZĀRDS", "SLOTA", "GROTA", "PEĻĶE", "NEĻĶE", "REŅĢE", "APIET", "IEIET", "NEIET", "NOIET",
+        "STABS", "BAUDA", "BĀRDA", "IETĪT", "SATĪT", "PATĪT", "ZVANS", "DIĒTA", "DILLE", "SĪLIS", "ĶĪLIS", "VĀRNA", "AVĪZE",
+        "BRĪZE", "VĒSMA", "BRUŅA", "PLOVS", "AVENE", "TIESA", "MIESA", "PALMA", "SAUNA", "AVENE",
+        "PANDA", "RAUDA", "PAUNA", "FAUNA", "PĻAVA", "KRŪTS", "VISTA", "CĀLIS", "KĀLIS", "RUDZI", "PURVS",
+        "POSTS", "PASTS", "PASTA", "SPALS", "DAKŠA", "ŠĶĒLE", "MARKA", "KAULS", "KAUNS", "TICĒT", "GARŠA", "STUMT", "PIRTS", "CIRKS",
+        "MIRKT", "PIRKT", "SIRGT", "ZVEJA", "SIERS", "RIEPA", "MAISS", "ČĀPOT", "RĀPOT", "KĀTOT", "GRIĶI", "RAMPA",
+        "PUMPA", "KROKA", "LIEGT", "RIEBT", "ŠŪPOT", "ŽŪPOT", "LŪKOT", "SAKTA", "ČAULA", "ĶEMME", "ŠĶĒPS",
+        "HALLE", "FAKTS", "KLĒTS", "CIEMS", "GALVA", "PĀRIS", "MŪRIS", "GRUPA", "TRASE", "CERĒT", "DERĒT",
+        ].filter(w => w.length === 5));
+
+    // Automatically add today's word to the dictionary so it's always valid
+    const secretWord = DAILY_WORD.trim().toUpperCase();
+    LV_DICTIONARY.add(secretWord);
+
+    const KEYS = [
+        ["Ā", "Č", "Ē", "Ģ", "Ī", "Ķ", "Ļ", "Ņ", "Š", "Ū", "Ž"],
+        ["E", "R", "T", "U", "I", "O", "P", "A", "S", "D", "F"],
+        ["G", "H", "J", "K", "L", "Z", "C", "V", "B", "N", "M"],
+        ["ENTER", "DEL"]
+    ];
+
+    let currentRow = 0;
+    let currentTile = 0;
+    let gameOver = false;
+    const guesses = Array.from({ length: 6 }, () => Array(5).fill(""));
+
+    const board = document.getElementById("board");
+    const keyboard = document.getElementById("keyboard");
+    const messageEl = document.getElementById("message");
+
+    // 1. Izveidot spēles laukumu (Build Board)
+    for (let r = 0; r < 6; r++) {
+        const row = document.createElement("div");
+        row.className = "row";
+        for (let c = 0; c < 5; c++) {
+            const tile = document.createElement("div");
+            tile.className = "tile";
+            tile.id = `tile-${r}-${c}`;
+            row.appendChild(tile);
+        }
+        board.appendChild(row);
+    }
+
+    // 2. Izveidot ekrāna tastatūru (Build Keyboard)
+    KEYS.forEach(rowKeys => {
+        const row = document.createElement("div");
+        row.className = "kb-row";
+        rowKeys.forEach(key => {
+            const btn = document.createElement("button");
+            btn.textContent = key;
+            btn.className = "key";
+            btn.id = `key-${key}`;
+            btn.onclick = () => handleInput(key);
+            row.appendChild(btn);
+        });
+        keyboard.appendChild(row);
+    });
+
+    // 3. Fiziskās tastatūras atbalsts (Physical Keyboard Listener)
+    document.addEventListener("keydown", (e) => {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const key = e.key.toUpperCase();
+        if (key === "ENTER" || key === "BACKSPACE" || /^[A-ZĀČĒĢĪĶĻŅŠŪŽ]$/.test(key)) {
+            handleInput(key === "BACKSPACE" ? "DEL" : key);
+        }
+    });
+
+    function handleInput(key) {
+        if (gameOver) return;
+        showMessage("");
+
+        if (key === "DEL") {
+            if (currentTile > 0) {
+                currentTile--;
+                guesses[currentRow][currentTile] = "";
+                const tile = document.getElementById(`tile-${currentRow}-${currentTile}`);
+                tile.textContent = "";
+                tile.classList.remove("filled");
+            }
+        } else if (key === "ENTER") {
+            if (currentTile < 5) {
+                showMessage("Par maz burtu!");
+                return;
+            }
+            const guess = guesses[currentRow].join("");
+            if (!LV_DICTIONARY.has(guess)) {
+                showMessage("Vārds nav vārdnīcā!");
+                return;
+            }
+            checkGuess();
+        } else if (currentTile < 5) {
+            guesses[currentRow][currentTile] = key;
+            const tile = document.getElementById(`tile-${currentRow}-${currentTile}`);
+            tile.textContent = key;
+            tile.classList.add("filled");
+            currentTile++;
+        }
+    }
+
+    // 4. Pārbaudīt minējumu (Evaluate Guess)
+    function checkGuess() {
+        const guess = guesses[currentRow].join("");
+        const secretArr = secretWord.split("");
+        const guessArr = guess.split("");
+        const result = Array(5).fill("absent");
+
+        for (let i = 0; i < 5; i++) {
+            if (guessArr[i] === secretArr[i]) {
+                result[i] = "correct";
+                secretArr[i] = null;
+                guessArr[i] = null;
+            }
+        }
+
+        for (let i = 0; i < 5; i++) {
+            if (guessArr[i] && secretArr.includes(guessArr[i])) {
+                result[i] = "present";
+                secretArr[secretArr.indexOf(guessArr[i])] = null;
+            }
+        }
+
+        for (let i = 0; i < 5; i++) {
+            const letter = guesses[currentRow][i];
+            const tile = document.getElementById(`tile-${currentRow}-${i}`);
+            const keyBtn = document.getElementById(`key-${letter}`);
+
+            tile.classList.add(result[i]);
+
+            if (keyBtn) {
+                if (result[i] === "correct") {
+                    keyBtn.className = "key correct";
+                } else if (result[i] === "present" && !keyBtn.classList.contains("correct")) {
+                    keyBtn.className = "key present";
+                } else if (!keyBtn.classList.contains("correct") && !keyBtn.classList.contains("present")) {
+                    keyBtn.className = "key absent";
+                }
+            }
+        }
+
+        if (guess === secretWord) {
+            showMessage("Sveiciens pirmajā kalendārās ziemas dienā!");
+            gameOver = true;
+        } else if (currentRow === 5) {
+            showMessage(`Spēle galā! Pareizais vārds: ${secretWord}`);
+            gameOver = true;
+        } else {
+            currentRow++;
+            currentTile = 0;
+        }
+    }
+
+    function showMessage(msg) {
+        messageEl.textContent = msg;
+    }
+tile.classList.add(result[i]);
+if (keyBtn) {
+    if (result[i] === "correct") {
+        keyBtn.className = "key correct";
+    } else if (result[i] === "present" && !keyBtn.classList.contains("correct")) {
+        keyBtn.className = "key present";
+    } else if (!keyBtn.classList.contains("correct") && !keyBtn.classList.contains("present")) {
+        keyBtn.className = "key absent";
+    }
+}
+if (guess === secretWord) {
+    showMessage(cfg.msgWin);
+    gameOver = true;
+} else if (currentRow === 5) {
+    showMessage(cfg.msgLose(secretWord));
+    gameOver = true;
+} else {
+    currentRow++;
+    currentTile = 0;
+}
+function showMessage(msg) {
+    messageEl.textContent = msg;
+}
+// Start game on load
+initGame();
+</script>
+</body>
+</html>
