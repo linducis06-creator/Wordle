@@ -121,7 +121,7 @@
 <body>
 
 <h1>Vārdiņš</h1>
-<div id="hint"> Šodien minām īpašvārdu...</div>
+<div id="hint"> Šodien minām lietvārdiņu...</div>
 <div id="message"></div>
 <div id="board"></div>
 <div id="keyboard"></div>
@@ -130,14 +130,14 @@
     // =========================================================================
     // 👇 MAINĪT DIENAS VĀRDU ŠEIT (CHANGE THE DAILY WORD HERE - MUST BE 5 LETTERS)
     // =========================================================================
-    const DAILY_WORD = "ŪSIŅŠ";
+    const DAILY_WORD = "RŪĶIS";
 
 
     // =========================================================================
     // VĀRDNĪCA (Valid 5-letter Latvian words allowed as guesses)
     // =========================================================================
     const LV_DICTIONARY = new Set([
-        "SAULE", "GALDS", "OZOLS", "PIENS", "SKOLA", "ROKAS",
+        "SAULE", "GALDS", "OZOLS", "PIENS", "SKOLA", "ROKAS", "TULPE",
         "ŪDENS", "ZIEDS", "ĀBOLS", "BĒRNS", "LĀCIS", "TILTS", "ZIEMA", "VĒSTS",
         "DARBS", "DIENA", "DZĪVE", "GAISS", "KALNS", "KAĶIS", "KĀJAS",
         "LAIKS", "LAIVA", "LIETA", "LĪNIS", "MAIZE",  "NAKTS",
@@ -168,7 +168,7 @@
         "SAPĪT", "MEIJA", "ZVEJA", "SLIDA", "KRIST", "CIRST", "PIRST", "MIETS", "SIETS", 
         "MASĒT", "TUSĒT", "BŪRIS", "IETVE", "EZERS", "MĒSLS", "ĢINTS", "DZIMT", "MAUKT", "RAUKT", "SAUKT", "ŅIRGT", "SIRGT",
         "CIRPT", "LAIMA", "TEIKT", "TEIKA", "JUGLA", "DURBE", "BUNKA", "RUNGA", "KLAUS", "DIEVS", "BALLE", "JĒZUS",
-        "KŪKOT", "ZĪLĒT", "MĪLĒT", "VAIGS", 
+        "KŪKOT", "ZĪLĒT", "MĪLĒT", "VAIGS", "TURĒT" 
         ].filter(w => w.length === 5));
 
     // Automatically add today's word to the dictionary so it's always valid
@@ -303,7 +303,7 @@
 
         if (guess === secretWord) {
             hintEl.style.display = "none";
-            showMessage("Lai šī latvju zīme nes optimisma plaukumu!");
+            showMessage("Lai šodien 7 rūķīšu spēks dod enerģiju!");
             gameOver = true;
         } else if (currentRow === 5) {
              hintEl.style.display = "none";
