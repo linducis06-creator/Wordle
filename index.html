@@ -306,6 +306,7 @@
             showMessage("Lai šī latvju zīme nes optimisma plaukumu!");
             gameOver = true;
         } else if (currentRow === 5) {
+             hintEl.style.display = "none";
             showMessage(`Veiksies nākamreiz! Pareizais vārds: ${secretWord}`);
             gameOver = true;
         } else {
