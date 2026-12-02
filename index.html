@@ -243,12 +243,12 @@
             }
         } else if (key === "ENTER") {
             if (currentTile < 5) {
-                showMessage("Par maz burtu!");
+                showMessage("Par maz burtu.");
                 return;
             }
             const guess = guesses[currentRow].join("");
             if (!LV_DICTIONARY.has(guess)) {
-                showMessage("Vārds nav vārdnīcā!");
+                showMessage("Linda nav ierakstījusi vārdnīcā :(");
                 return;
             }
             checkGuess();
