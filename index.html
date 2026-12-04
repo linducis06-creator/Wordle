@@ -121,7 +121,7 @@
 <body>
 
 <h1>Vārdiņš</h1>
-<div id="hint"> Šodien minām lietvārdiņu...</div>
+<div id="hint"> </div>
 <div id="message"></div>
 <div id="board"></div>
 <div id="keyboard"></div>
@@ -130,7 +130,7 @@
     // =========================================================================
     // 👇 MAINĪT DIENAS VĀRDU ŠEIT (CHANGE THE DAILY WORD HERE - MUST BE 5 LETTERS)
     // =========================================================================
-    const DAILY_WORD = "RŪĶIS";
+    const DAILY_WORD = "MEDUS";
 
 
     // =========================================================================
@@ -303,7 +303,7 @@
 
         if (guess === secretWord) {
             hintEl.style.display = "none";
-            showMessage("Lai šodien 7 rūķīšu spēks dod enerģiju!");
+            showMessage("Lai saldumu pilna piektdiena!");
             gameOver = true;
         } else if (currentRow === 5) {
              hintEl.style.display = "none";
