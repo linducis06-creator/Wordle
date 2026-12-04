@@ -130,7 +130,7 @@
     // =========================================================================
     // 👇 MAINĪT DIENAS VĀRDU ŠEIT (CHANGE THE DAILY WORD HERE - MUST BE 5 LETTERS)
     // =========================================================================
-    const DAILY_WORD = "MEDUS";
+    const DAILY_WORD = "SLĒPE";
 
 
     // =========================================================================
@@ -168,7 +168,7 @@
         "SAPĪT", "MEIJA", "ZVEJA", "SLIDA", "KRIST", "CIRST", "PIRST", "MIETS", "SIETS", 
         "MASĒT", "TUSĒT", "BŪRIS", "IETVE", "EZERS", "MĒSLS", "ĢINTS", "DZIMT", "MAUKT", "RAUKT", "SAUKT", "ŅIRGT", "SIRGT",
         "CIRPT", "LAIMA", "TEIKT", "TEIKA", "RUNGA", "DIEVS", "BALLE", "JĒZUS", "HARČO",
-        "KŪKOT", "ZĪLĒT", "MĪLĒT", "VAIGS", "TURĒT", "SAIME", "SAITE", "MURDS", "MURGS"
+        "KŪKOT", "ZĪLĒT", "MĪLĒT", "VAIGS", "TURĒT", "SAIME", "SAITE", "MURDS", "MURGS", "AUKLA"
         ].filter(w => w.length === 5));
 
     // Automatically add today's word to the dictionary so it's always valid
@@ -303,7 +303,7 @@
 
         if (guess === secretWord) {
             hintEl.style.display = "none";
-            showMessage("Lai saldumiem pilna piektdiena!");
+            showMessage("Ieslēpojam brīvdienu režīmā!");
             gameOver = true;
         } else if (currentRow === 5) {
              hintEl.style.display = "none";
