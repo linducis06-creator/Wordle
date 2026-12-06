@@ -121,7 +121,7 @@
 <body>
 
 <h1>Vārdiņš</h1>
-<div id="hint"> </div>
+<div id="hint"> "Šodien darbības vārds (nenoteiksmē)" </div>
 <div id="message"></div>
 <div id="board"></div>
 <div id="keyboard"></div>
@@ -130,7 +130,7 @@
     // =========================================================================
     // 👇 MAINĪT DIENAS VĀRDU ŠEIT (CHANGE THE DAILY WORD HERE - MUST BE 5 LETTERS)
     // =========================================================================
-    const DAILY_WORD = "ZIRGS";
+    const DAILY_WORD = "TICĒT";
 
 
     // =========================================================================
@@ -154,7 +154,7 @@
         "PUPAS", "TĪKLS", "UGUNS", "UPĪTE", "VAKAR", "ZIRŅI", "ZIEMA", "VĀRTI", "BUKTE", "DZĒST", "PLĒST", "BERZT", "BĒRZS",
         "VEIKT", "VĒTRA", "VIETA", "ZIRGS", "ZEMES",  "LAIME", "LAUVA", "ŽURKA",
         "SVECE", "ROTĀT", "SKAŅA", "TAURE", "BAUMA", "ĀBOLS", "SIENS", "DIEGS", "DZIJA", "KĀRTS", "DRĀNA", "LĀCIS",
-        "VĒZIS", "AUSIS", "ZAĶIS", "SKUJA", "ŪSIŅŠ", "JUMIS", "PRĀTS", "SAJŪT", "SUMMA", "BALSS", "KORIS", "DĀVĀT", "MAMMA",
+        "VĒZIS", "AUSIS", "ZAĶIS", "SKUJA", "ŪSIŅŠ", "JUMIS", "PRĀTS", "SUMMA", "BALSS", "KORIS", "DĀVĀT", "MAMMA",
         "SPĒLE", "DRĒBE", "ZEĶES", "SPĀRE", "MEDUS", "VIRŠI", "TEIKA", "DZĪVE", "ZĪMĒT",
         "MĒRCE", "GAISS", "KARPA", "MENCA", "DIENA", "RIETS", "LASIS", "ZELTS", "ĶĒPĀT", "LĒKĀT", "MĒTĀT", "RĪMĒT", "DZEJA", "SKUMT",
         "ALNIS", "PUIKA", "SIENS", "ZĀRDS", "SLOTA", "GROTA", "PEĻĶE", "NEĻĶE", "REŅĢE", "APIET", "IEIET", "NEIET", "NOIET",
@@ -169,7 +169,7 @@
         "MASĒT", "TUSĒT", "BŪRIS", "IETVE", "EZERS", "MĒSLS", "ĢINTS", "DZIMT", "MAUKT", "RAUKT", "SAUKT", "ŅIRGT", "SIRGT",
         "CIRPT", "LAIMA", "TEIKT", "TEIKA", "RUNGA", "DIEVS", "BALLE", "JĒZUS", "HARČO",
         "KŪKOT", "ZĪLĒT", "MĪLĒT", "VAIGS", "TURĒT", "SAIME", "SAITE", "MURDS", "MURGS", "AUKLA", "SVĪRE",
-        "STUTE", "SPOLE", "SPĪLE", "RANČO", 
+        "STUTE", "SPOLE", "SPĪLE", "RANČO", "MŪLIS", "FIRMA", "LIEGT", "SNIGT", "PIRKT", "MIRKT", "VĒLĒT", "TĒRĒT"
         ].filter(w => w.length === 5));
 
     // Automatically add today's word to the dictionary so it's always valid
@@ -304,7 +304,7 @@
 
         if (guess === secretWord) {
             hintEl.style.display = "none";
-            showMessage(" Sveiciens Svētā Nikolaja jeb Zirgu dienā! ");
+            showMessage(" Jātic, ka nedēļa būs veiksmīga un tad tā tāda arī būs... ");
             gameOver = true;
         } else if (currentRow === 5) {
              hintEl.style.display = "none";
