@@ -176,23 +176,25 @@
     const secretWord = DAILY_WORD.trim().toUpperCase();
     LV_DICTIONARY.add(secretWord);
 (async () => {
-  const urls = [
-    "https://githubusercontent.com",
-    "https://githubusercontent.com"
-  ];
-  for (const url of urls) {
-    try {
-      const res = await fetch(url);
-      if (!res.ok) continue;
-      const text = await res.text();
-      for (const line of text.split(/\r?\n/)) {
-        const w = line.split(/[\t\s\/]/)[0].trim().toUpperCase();
-        if (w.length === 5 && /^[A-ZĀČĒĢĪĶĻŅŠŪŽ]{5}$/.test(w)) {
-          LV_DICTIONARY.add(w);
-        }
-      }
-    } catch (e) {}
-  }
+    const urls = [
+        "https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2016/lv/lv_50k.txt",
+        "https://githubusercontent.com",
+        "https://githubusercontent.com"
+    ];
+    for (const url of urls) {
+        try {
+            const res = await fetch(url);
+            if (!res.ok) continue;
+            const text = await res.text();
+            for (const line of text.split(/\r?\n/)) {
+                const w = line.split(/[\t\s\/]/)[0].trim().toUpperCase();
+                if (w.length === 5 && /^[A-ZĀČĒĢĪĶĻŅŠŪŽ]{5}$/.test(w)) {
+                    LV_DICTIONARY.add(w);
+                }
+            }
+        } catch (e) {}
+    }
+    console.log("Vārdnīcā ielādēti vārdi:", LV_DICTIONARY.size);
 })();
     const KEYS = [
         ["Ā", "Č", "Ē", "Ģ", "Ī", "Ķ", "Ļ", "Ņ", "Š", "Ū", "Ž"],
