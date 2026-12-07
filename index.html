@@ -175,7 +175,25 @@
     // Automatically add today's word to the dictionary so it's always valid
     const secretWord = DAILY_WORD.trim().toUpperCase();
     LV_DICTIONARY.add(secretWord);
-
+(async () => {
+  const urls = [
+    "https://githubusercontent.com",
+    "https://githubusercontent.com"
+  ];
+  for (const url of urls) {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) continue;
+      const text = await res.text();
+      for (const line of text.split(/\r?\n/)) {
+        const w = line.split(/[\t\s\/]/)[0].trim().toUpperCase();
+        if (w.length === 5 && /^[A-ZĀČĒĢĪĶĻŅŠŪŽ]{5}$/.test(w)) {
+          LV_DICTIONARY.add(w);
+        }
+      }
+    } catch (e) {}
+  }
+})();
     const KEYS = [
         ["Ā", "Č", "Ē", "Ģ", "Ī", "Ķ", "Ļ", "Ņ", "Š", "Ū", "Ž"],
         ["E", "R", "T", "U", "I", "O", "P", "A", "S", "D", "F"],
@@ -319,29 +337,7 @@
     function showMessage(msg) {
         messageEl.textContent = msg;
     }
-tile.classList.add(result[i]);
-if (keyBtn) {
-    if (result[i] === "correct") {
-        keyBtn.className = "key correct";
-    } else if (result[i] === "present" && !keyBtn.classList.contains("correct")) {
-        keyBtn.className = "key present";
-    } else if (!keyBtn.classList.contains("correct") && !keyBtn.classList.contains("present")) {
-        keyBtn.className = "key absent";
-    }
-}
-if (guess === secretWord) {
-    showMessage(cfg.msgWin);
-    gameOver = true;
-} else if (currentRow === 5) {
-    showMessage(cfg.msgLose(secretWord));
-    gameOver = true;
-} else {
-    currentRow++;
-    currentTile = 0;
-}
-function showMessage(msg) {
-    messageEl.textContent = msg;
-}
+
 // Start game on load
 initGame();
 </script>
