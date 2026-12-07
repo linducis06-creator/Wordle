@@ -121,7 +121,7 @@
 <body>
 
 <h1>Vārdiņš</h1>
-<div id="hint"> "Šodien darbības vārds (nenoteiksmē)" </div>
+<div id="hint"> </div>
 <div id="message"></div>
 <div id="board"></div>
 <div id="keyboard"></div>
@@ -130,7 +130,7 @@
     // =========================================================================
     // 👇 MAINĪT DIENAS VĀRDU ŠEIT (CHANGE THE DAILY WORD HERE - MUST BE 5 LETTERS)
     // =========================================================================
-    const DAILY_WORD = "TICĒT";
+    const DAILY_WORD = "SIĻĶE";
 
 
     // =========================================================================
@@ -169,7 +169,7 @@
         "MASĒT", "TUSĒT", "BŪRIS", "IETVE", "EZERS", "MĒSLS", "ĢINTS", "DZIMT", "MAUKT", "RAUKT", "SAUKT", "ŅIRGT", "SIRGT",
         "CIRPT", "LAIMA", "TEIKT", "TEIKA", "RUNGA", "DIEVS", "BALLE", "JĒZUS", "HARČO",
         "KŪKOT", "ZĪLĒT", "MĪLĒT", "VAIGS", "TURĒT", "SAIME", "SAITE", "MURDS", "MURGS", "AUKLA", "SVĪRE",
-        "STUTE", "SPOLE", "SPĪLE", "RANČO", "MŪLIS", "FIRMA", "LIEGT", "SNIGT", "PIRKT", "MIRKT", "VĒLĒT", "TĒRĒT"
+        "STUTE", "SPOLE", "SPĪLE", "RANČO", "MŪLIS", "FIRMA", "LIEGT", "SNIGT", "PIRKT", "MIRKT", "VĒLĒT", "TĒRĒT", "SAVĪT", "KLĪST"
         ].filter(w => w.length === 5));
 
     // Automatically add today's word to the dictionary so it's always valid
@@ -324,7 +324,7 @@
 
         if (guess === secretWord) {
             hintEl.style.display = "none";
-            showMessage(" Jātic, ka nedēļa būs veiksmīga un tad tā tāda arī būs... ");
+            showMessage("Kas gan nesapņo par siļķīti kažokā šajā ziemas laikā ;)");
             gameOver = true;
         } else if (currentRow === 5) {
              hintEl.style.display = "none";
