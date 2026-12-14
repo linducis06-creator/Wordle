@@ -121,7 +121,7 @@
 <body>
 
 <h1>Vārdiņš</h1>
-<div id="hint"> "Darbības vārds..."</div>
+<div id="hint"> </div>
 <div id="message"></div>
 <div id="board"></div>
 <div id="keyboard"></div>
@@ -130,7 +130,7 @@
     // =========================================================================
     // 👇 MAINĪT DIENAS VĀRDU ŠEIT (CHANGE THE DAILY WORD HERE - MUST BE 5 LETTERS)
     // =========================================================================
-    const DAILY_WORD = "SNIGT";
+    const DAILY_WORD = "SLIDA";
 
 
     // =========================================================================
@@ -170,7 +170,7 @@
         "CIRPT", "LAIMA", "TEIKT", "TEIKA", "RUNGA", "DIEVS", "BALLE", "JĒZUS", "HARČO",
         "KŪKOT", "ZĪLĒT", "MĪLĒT", "VAIGS", "TURĒT", "SAIME", "SAITE", "MURDS", "MURGS", "AUKLA", "SVĪRE",
         "STUTE", "SPOLE", "SPĪLE", "RANČO", "MŪLIS", "FIRMA", "LIEGT", "SNIGT", "PIRKT", "MIRKT", "VĒLĒT", "TĒRĒT", "SAVĪT", "KLĪST",
-        "BRIST"
+        "BRIST", "SKUMT", "SARKT"
         ].filter(w => w.length === 5));
 
     // Automatically add today's word to the dictionary so it's always valid
@@ -325,7 +325,7 @@
 
         if (guess === secretWord) {
             hintEl.style.display = "none";
-            showMessage(" Lai sniedziņš padara gaišāku šo pirmdienu! ");
+            showMessage(" Kad dodamies slidot? ;) ");
             gameOver = true;
         } else if (currentRow === 5) {
              hintEl.style.display = "none";
