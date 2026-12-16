@@ -130,7 +130,7 @@
     // =========================================================================
     // 👇 MAINĪT DIENAS VĀRDU ŠEIT (CHANGE THE DAILY WORD HERE - MUST BE 5 LETTERS)
     // =========================================================================
-    const DAILY_WORD = "MIERS";
+    const DAILY_WORD = "ROTĀT";
 
 
     // =========================================================================
@@ -170,7 +170,7 @@
         "CIRPT", "LAIMA", "TEIKT", "TEIKA", "RUNGA", "DIEVS", "BALLE", "JĒZUS", "HARČO",
         "KŪKOT", "ZĪLĒT", "MĪLĒT", "VAIGS", "TURĒT", "SAIME", "SAITE", "MURDS", "MURGS", "AUKLA", "SVĪRE",
         "STUTE", "SPOLE", "SPĪLE", "RANČO", "MŪLIS", "FIRMA", "LIEGT", "SNIGT", "PIRKT", "MIRKT", "VĒLĒT", "TĒRĒT", "SAVĪT", "KLĪST",
-        "BRIST", "SKUMT", "SARKT"
+        "BRIST", "SKUMT", "SARKT", "STIGA"
         ].filter(w => w.length === 5));
 
     // Automatically add today's word to the dictionary so it's always valid
@@ -325,7 +325,7 @@
 
         if (guess === secretWord) {
             hintEl.style.display = "none";
-            showMessage(" Lai trešdienas steigā atnāk mieriņš! ");
+            showMessage(" :) ");
             gameOver = true;
         } else if (currentRow === 5) {
              hintEl.style.display = "none";
