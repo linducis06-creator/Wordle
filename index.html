@@ -130,8 +130,62 @@
     // =========================================================================
     // 👇 MAINĪT DIENAS VĀRDU ŠEIT (CHANGE THE DAILY WORD HERE - MUST BE 5 LETTERS)
     // =========================================================================
-    const DAILY_WORD = "ROTĀT";
+    const START_DATE = "2026-12-18"; // YYYY-MM-DD (Day 0)
 
+    const WORD_SCHEDULE = [
+        "SIRDS", // 2026-12-18
+        "ZIRŅI", // 2026-12-19
+        "JUMIS", // 2026-12-20
+        "VĒSMA", // 21
+        "LĀCIS", // 2026-12-22
+        "DĀVĀT", // 2026-12-23
+        "LAIME",  // 24
+        "KORIS"
+    ];
+
+    function getDailyWord(schedule, startDateStr) {
+        const cleanSchedule = schedule
+            .map(w => w.trim().toUpperCase())
+            .filter(w => w.length === 5);
+
+        if (cleanSchedule.length === 0) {
+            return "SIRDS";
+        }
+
+        const [startY, startM, startD] = startDateStr.split("-").map(Number);
+        const now = new Date();
+
+        // Compare calendar dates in local time without DST drift
+        const startUtcMidnight = Date.UTC(startY, startM - 1, startD);
+        const todayUtcMidnight = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+        const msPerDay = 24 * 60 * 60 * 1000;
+        const rawDayIndex = Math.floor((todayUtcMidnight - startUtcMidnight) / msPerDay);
+
+        // Wrap around cleanly even if rawDayIndex is negative or >= length
+        const wrappedIndex = ((rawDayIndex % cleanSchedule.length) + cleanSchedule.length) % cleanSchedule.length;
+        return cleanSchedule[wrappedIndex];
+    }
+    const WIN_MESSAGES = [
+        " Tikai Silta Sirds...",
+        "mmm...un ar speķa mērcīti...",
+        "Bagātībai un pārticībai",
+        "Konfekte vai parādība?",
+        "Vinnijs pūks sveicina ;)",
+        "Kopā pavadītu laiku...",
+        "Ģimene patiesi ir laime",
+        "Ziemassvētkos piederas"
+    ];
+    function getWinMessage(currentWord, startDateStr) {
+        if (!Array.isArray(WIN_MESSAGES) || WIN_MESSAGES.length === 0) {
+            return " :) ";
+        }
+
+        const rawDayIndex = getDayOffset(startDateStr);
+        const wrappedIndex = ((rawDayIndex % WIN_MESSAGES.length) + WIN_MESSAGES.length) % WIN_MESSAGES.length;
+        return WIN_MESSAGES[wrappedIndex].replace("{WORD}", currentWord);
+    }
+
+    const secretWord = getDailyWord(WORD_SCHEDULE, START_DATE);
 
     // =========================================================================
     // VĀRDNĪCA (Valid 5-letter Latvian words allowed as guesses)
@@ -173,8 +227,6 @@
         "BRIST", "SKUMT", "SARKT", "STIGA"
         ].filter(w => w.length === 5));
 
-    // Automatically add today's word to the dictionary so it's always valid
-    const secretWord = DAILY_WORD.trim().toUpperCase();
     LV_DICTIONARY.add(secretWord);
 (async () => {
     const urls = [
@@ -325,7 +377,7 @@
 
         if (guess === secretWord) {
             hintEl.style.display = "none";
-            showMessage(" :) ");
+            showMessage(getWinMessage(secretWord, START_DATE));
             gameOver = true;
         } else if (currentRow === 5) {
              hintEl.style.display = "none";
