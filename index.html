@@ -142,30 +142,7 @@
         "LAIME",  // 24
         "KORIS"
     ];
-
-    function getDailyWord(schedule, startDateStr) {
-        const cleanSchedule = schedule
-            .map(w => w.trim().toUpperCase())
-            .filter(w => w.length === 5);
-
-        if (cleanSchedule.length === 0) {
-            return "SIRDS";
-        }
-
-        const [startY, startM, startD] = startDateStr.split("-").map(Number);
-        const now = new Date();
-
-        // Compare calendar dates in local time without DST drift
-        const startUtcMidnight = Date.UTC(startY, startM - 1, startD);
-        const todayUtcMidnight = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-        const msPerDay = 24 * 60 * 60 * 1000;
-        const rawDayIndex = Math.floor((todayUtcMidnight - startUtcMidnight) / msPerDay);
-
-        // Wrap around cleanly even if rawDayIndex is negative or >= length
-        const wrappedIndex = ((rawDayIndex % cleanSchedule.length) + cleanSchedule.length) % cleanSchedule.length;
-        return cleanSchedule[wrappedIndex];
-    }
-    const WIN_MESSAGES = [
+     const WIN_MESSAGES = [
         " Tikai Silta Sirds...",
         "mmm...un ar speķa mērcīti...",
         "Bagātībai un pārticībai",
@@ -175,17 +152,53 @@
         "Ģimene patiesi ir laime",
         "Ziemassvētkos piederas"
     ];
+    function getDayOffset(startDateStr) {
+        const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(startDateStr || "").trim());
+        if (!match) return 0;
+
+        const startY = Number(match[1]);
+        const startM = Number(match[2]);
+        const startD = Number(match[3]);
+
+        const now = new Date();
+        const startUtcMidnight = Date.UTC(startY, startM - 1, startD);
+        const todayUtcMidnight = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+        const msPerDay = 24 * 60 * 60 * 1000;
+
+        const diff = Math.floor((todayUtcMidnight - startUtcMidnight) / msPerDay);
+        return Number.isFinite(diff) ? diff : 0;
+    }
+
+    function getDailyWord(schedule, startDateStr) {
+        const cleanSchedule = (Array.isArray(schedule) ? schedule : [])
+            .map(w => w.trim().toUpperCase())
+            .filter(w => w.length === 5);
+
+        if (cleanSchedule.length === 0) {
+            return "SIRDS";
+            const rawDayIndex = getDayOffset(startDateStr);
+        const len = cleanSchedule.length;
+        const wrappedIndex = ((rawDayIndex % len) + len) % len;
+        return cleanSchedule[wrappedIndex];
+        }
+
     function getWinMessage(currentWord, startDateStr) {
         if (!Array.isArray(WIN_MESSAGES) || WIN_MESSAGES.length === 0) {
-            return " :) ";
+            return fallback;
+        }
+
+       const validMessages = WIN_MESSAGES.filter(m => typeof m === "string" && m.trim().length > 0);
+        if (validMessages.length === 0) {
+            return fallback;
         }
 
         const rawDayIndex = getDayOffset(startDateStr);
-        const wrappedIndex = ((rawDayIndex % WIN_MESSAGES.length) + WIN_MESSAGES.length) % WIN_MESSAGES.length;
-        return WIN_MESSAGES[wrappedIndex].replace("{WORD}", currentWord);
-    }
+        const len = validMessages.length;
+        const wrappedIndex = ((rawDayIndex % len) + len) % len;
+        const safeWord = String(currentWord || "").trim().toUpperCase();
 
-    const secretWord = getDailyWord(WORD_SCHEDULE, START_DATE);
+        return validMessages[wrappedIndex].replace(/\{WORD\}/g, safeWord);
+    }
 
     // =========================================================================
     // VĀRDNĪCA (Valid 5-letter Latvian words allowed as guesses)
@@ -227,6 +240,7 @@
         "BRIST", "SKUMT", "SARKT", "STIGA"
         ].filter(w => w.length === 5));
 
+    const secretWord = getDailyWord(WORD_SCHEDULE, START_DATE);
     LV_DICTIONARY.add(secretWord);
 (async () => {
     const urls = [
@@ -377,6 +391,7 @@
 
         if (guess === secretWord) {
             hintEl.style.display = "none";
+            messageEl.style.display = "block";
             showMessage(getWinMessage(secretWord, START_DATE));
             gameOver = true;
         } else if (currentRow === 5) {
@@ -394,7 +409,9 @@
     }
 
 // Start game on load
+        if (typeof initGame === "function"){
 initGame();
+        }
 </script>
 </body>
 </html>
