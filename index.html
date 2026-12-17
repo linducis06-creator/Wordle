@@ -176,6 +176,7 @@
 
         if (cleanSchedule.length === 0) {
             return "SIRDS";
+        }
             const rawDayIndex = getDayOffset(startDateStr);
         const len = cleanSchedule.length;
         const wrappedIndex = ((rawDayIndex % len) + len) % len;
@@ -183,6 +184,7 @@
         }
 
     function getWinMessage(currentWord, startDateStr) {
+         const fallback = "Apsveicu! Pareizais vārds ir " + currentWord;
         if (!Array.isArray(WIN_MESSAGES) || WIN_MESSAGES.length === 0) {
             return fallback;
         }
